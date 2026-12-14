@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Holiday Wish</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="snowfall" id="snowfall" aria-hidden="true"></div>
+  <div class="party-confetti" id="partyConfetti" aria-hidden="true"></div>
+  <div class="fyodor-roamer" id="fyodorRoamer" aria-hidden="true">
+    <span class="fyodor-icon">🎩</span>
+    <span>FYODOR</span>
+  </div>
+
+  <main class="scene" id="scene" aria-label="Animated holiday card">
+    <article class="card">
+      <section class="left" aria-label="Holiday greeting" id="greetingPanel">
+        <div class="left-content">
+          <p class="season" id="seasonText">Season of <em>warmth and COLDNESS</em></p>
+          <div class="holly" aria-hidden="true">
+            <img src="berry-plant-new-transparent.png" alt="" />
+          </div>
+          <h1 id="mainHeading">Happy <span>Holidays</span></h1>
+          <p class="left-note" id="leftNote">Wishing you a jolly month</p>
+        </div>
+      </section>
+
+      <section class="right">
+        <span class="star s1" aria-hidden="true">✦</span>
+        <span class="star s2" aria-hidden="true">✦</span>
+        <span class="star s3" aria-hidden="true">✦</span>
+
+        <div class="message">
+          <p class="kicker" id="messageKicker">A warm little wish — 2026</p>
+          <h2 id="messageHeading">Peace &amp; Joy</h2>
+          <div class="ornament" aria-hidden="true"><span></span></div>
+          <p class="wish" id="wishText">May your days be merry, your heart be jolly, and every moment be peakness #cool.</p>
+          <div class="details" id="details" aria-label="Holiday wishes">
+            <span><b>✦</b> Kindness</span>
+            <span><b>✦</b> Gratitude</span>
+            <span><b>✦</b> Joy</span>
+          </div>
+          <span class="signature" id="signature">With JOYYYY, always</span>
+        </div>
+
+        <button class="snow-globe" id="snowGlobe" type="button" aria-label="Make it snow">
+          <span class="mini-tree"></span>
+          <span class="globe-snow" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i>
+          </span>
+        </button>
+        <button class="music-button" id="musicButton" type="button" aria-pressed="false">
+          <span aria-hidden="true">♫</span>
+          <span id="musicButtonLabel">Play Beethoven Virus</span>
+        </button>
+        <div class="audio-player" id="audioPlayer" aria-hidden="true"></div>
+      </section>
+    </article>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
