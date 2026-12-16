@@ -33,13 +33,13 @@
       [document.getElementById("seasonText"), "Season of <em>music and magic</em>"],
       [document.getElementById("mainHeading"), "Let’s <span>Party!</span>"],
       [document.getElementById("leftNote"), "Turn it up and dance!"],
-      [document.getElementById("messageKicker"), "The dance floor is open"],
-      [document.getElementById("messageHeading"), "Good Vibes Only"],
-      [document.getElementById("wishText"), "Dance, sing, and let the music carry you through the night!"],
+      [document.getElementById("messageKicker"), "The dance floor is OPEN"],
+      [document.getElementById("messageHeading"), "MERRY PARTY"],
+      [document.getElementById("wishText"), "JOLLY TIME!"],
       [document.querySelector(".details span:nth-child(1)"), "<b>✦</b> Dance"],
-      [document.querySelector(".details span:nth-child(2)"), "<b>✦</b> Sing"],
+      [document.querySelector(".details span:nth-child(2)"), "<b>✦</b> JOLLY"],
       [document.querySelector(".details span:nth-child(3)"), "<b>✦</b> Celebrate"],
-      [document.getElementById("signature"), "With love &amp; loud music"]
+      [document.getElementById("signature"), "With COLOR &amp; MUSIC"]
     ].map(([element, partyText]) => [element, element.innerHTML, partyText]);
 
     function setPartyCopy(isPartyMode) {
@@ -52,7 +52,7 @@
       );
       document.getElementById("scene").setAttribute(
         "aria-label",
-        isPartyMode ? "Animated musical party card" : "Animated holiday card"
+        isPartyMode ? "Animated musical party scene" : "Animated holiday card"
       );
       document.getElementById("details").setAttribute(
         "aria-label",
@@ -61,7 +61,7 @@
       document.title = isPartyMode ? "Musical Party!" : "A Holiday Wish";
     }
 
-    function makeConfetti(count = 100) {
+    function makeConfetti(count = 180) {
       const colors = ["#ff3b9d", "#ffe34d", "#00e5ff", "#9d4dff", "#ffffff"];
       partyConfetti.replaceChildren();
       for (let i = 0; i < count; i++) {
@@ -77,21 +77,13 @@
       }
     }
 
-    musicButton.addEventListener("click", () => {
-      if (audioPlayer.firstChild) {
-        audioPlayer.replaceChildren();
-        document.body.classList.remove("party-mode");
-        partyConfetti.replaceChildren();
-        setPartyCopy(false);
-        musicButton.setAttribute("aria-pressed", "false");
-        musicButtonLabel.textContent = "Play Beethoven Virus";
-        return;
-      }
+    function startMusic() {
+      if (audioPlayer.firstChild) return;
 
       makeConfetti();
       const player = document.createElement("iframe");
       player.title = "Beethoven Virus audio";
-      player.src = "https://www.youtube-nocookie.com/embed/DtKCNJmARF0?autoplay=1&playsinline=1";
+      player.src = "https://www.youtube-nocookie.com/embed/DtKCNJmARF0?autoplay=1&mute=0&playsinline=1";
       player.allow = "autoplay; encrypted-media";
       player.referrerPolicy = "strict-origin-when-cross-origin";
       audioPlayer.appendChild(player);
@@ -99,4 +91,61 @@
       setPartyCopy(true);
       musicButton.setAttribute("aria-pressed", "true");
       musicButtonLabel.textContent = "Stop music";
+      try {
+        localStorage.setItem("holidayMusicPlaying", "true");
+      } catch (_) {}
+    }
+
+    function stopMusic() {
+      if (audioPlayer.firstChild) {
+        audioPlayer.replaceChildren();
+        document.body.classList.remove("party-mode");
+        partyConfetti.replaceChildren();
+        setPartyCopy(false);
+        musicButton.setAttribute("aria-pressed", "false");
+        musicButtonLabel.textContent = "Play Beethoven Virus";
+        try {
+          localStorage.setItem("holidayMusicPlaying", "false");
+        } catch (_) {}
+      }
+    }
+
+    function toggleMusic() {
+      if (audioPlayer.firstChild) stopMusic();
+      else startMusic();
+    }
+
+    musicButton.addEventListener("click", (event) => {
+      event.stopPropagation();
+      toggleMusic();
     });
+
+    // Browsers require a user gesture before a video/audio source can play
+    // A first click or key press anywhere on the page therefore starts it
+    // naturally while the button remains available for stopping.
+    let hasUsedGlobalMusicGesture = false;
+    function useGlobalMusicGesture(event) {
+      if (event.target instanceof Element && event.target.closest("button, a, input, textarea, select")) return;
+      if (hasUsedGlobalMusicGesture || audioPlayer.firstChild) return;
+      hasUsedGlobalMusicGesture = true;
+      startMusic();
+    }
+
+    document.addEventListener("pointerdown", useGlobalMusicGesture, { once: true });
+    document.addEventListener("keydown", useGlobalMusicGesture, { once: true });
+
+    function startMusicFromSavedPreference() {
+      try {
+        if (localStorage.getItem("holidayMusicPlaying") === "true") {
+          startMusic();
+        }
+      } catch (_) {}
+    }
+
+    try {
+      if (localStorage.getItem("holidayMusicPlaying") === "true") {
+        document.addEventListener("pointerdown", startMusicFromSavedPreference, { once: true });
+        document.addEventListener("keydown", startMusicFromSavedPreference, { once: true });
+      }
+    } catch (_) {}
+

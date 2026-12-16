@@ -31,7 +31,7 @@
     .party-confetti {
       position: fixed;
       inset: 0;
-      z-index: 5;
+      z-index: 40;
       overflow: hidden;
       pointer-events: none;
       opacity: 0;
@@ -55,85 +55,77 @@
 
     .fyodor-roamer {
       position: fixed;
-      z-index: 6;
-      top: 8vh;
-      left: 4vw;
+      z-index: 50;
+      top: 4vh;
+      left: 3vw;
       display: none;
-      align-items: center;
-      gap: 7px;
-      padding: 8px 13px 8px 9px;
-      border: 2px solid #fff;
-      border-radius: 999px;
-      color: #fff;
-      background: linear-gradient(135deg, #7d2be3, #ed237a);
-      box-shadow: 0 5px 18px rgba(0, 0, 0, .35);
-      font: 800 12px Arial, sans-serif;
-      letter-spacing: .12em;
+      width: clamp(72px, 12vw, 125px);
+      aspect-ratio: 1;
       pointer-events: none;
     }
 
-    .fyodor-icon {
-      display: grid;
-      width: 30px;
-      height: 30px;
-      place-items: center;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, .2);
-      font-size: 19px;
+    .fyodor-roamer img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .7));
+    }
+
+    body.party-mode .fyodor-roamer {
+      will-change: transform;
     }
 
     body.party-mode {
       background:
-        radial-gradient(circle at 15% 20%, #ff4d9d 0, transparent 30%),
-        radial-gradient(circle at 85% 75%, #00e5ff 0, transparent 35%),
-        linear-gradient(135deg, #210047, #7800a8 50%, #f02d79);
-      animation: party-lights 5s ease-in-out infinite alternate;
+        radial-gradient(circle at 12% 18%, rgba(116, 22, 163, .32), transparent 32%),
+        radial-gradient(circle at 88% 78%, rgba(0, 145, 180, .2), transparent 36%),
+        linear-gradient(135deg, #05040a, #10091b 55%, #160818);
     }
 
     body.party-mode .snowfall { opacity: 0; }
     body.party-mode .party-confetti { opacity: 1; }
-    body.party-mode .fyodor-roamer { display: flex; animation: fyodor-roam 16s linear infinite; }
+    body.party-mode .fyodor-roamer { display: block; animation: fyodor-roam 9s ease-in-out infinite; }
 
     body.party-mode .left {
-      background: linear-gradient(135deg, #ff3b9d, #711be5 55%, #00a7d6);
+      background: linear-gradient(145deg, #180d28, #29103d 58%, #101a2d);
     }
 
-    body.party-mode .left h1 span,
+    body.party-mode .left h1 span { color: #ff54b7; }
     body.party-mode .season em { color: #ffe34d; }
 
     body.party-mode .right {
-      color: #3b075c;
+      color: #f5eefe;
       background:
-        linear-gradient(rgba(255, 244, 255, .92), rgba(255, 244, 255, .92)),
-        repeating-linear-gradient(45deg, transparent 0 9px, rgba(240, 45, 121, .16) 9px 10px);
+        linear-gradient(rgba(17, 12, 27, .96), rgba(17, 12, 27, .96)),
+        repeating-linear-gradient(45deg, transparent 0 9px, rgba(240, 45, 121, .12) 9px 10px);
     }
 
-    body.party-mode .message h2 { color: #a0009b; }
+    body.party-mode .right::before { background: rgba(203, 163, 235, .25); }
+    body.party-mode .message h2 { color: #ffe34d; }
     body.party-mode .kicker,
-    body.party-mode .signature { color: #e51b72; }
-    body.party-mode .ornament { border-color: rgba(229, 27, 114, .45); }
+    body.party-mode .signature { color: #ff67bd; }
+    body.party-mode .details { color: #eadcf6; }
+    body.party-mode .ornament { border-color: rgba(255, 103, 189, .55); }
     body.party-mode .ornament span { background: #ff3b9d; }
     body.party-mode .details b,
-    body.party-mode .star { color: #ff3b9d; }
+    body.party-mode .star { color: #ff67bd; }
     body.party-mode .music-button {
       color: #fff;
       border-color: rgba(255,255,255,.55);
-      background: linear-gradient(100deg, #ed237a, #7d2be3);
+      background: linear-gradient(100deg, #c01670, #5420a0);
     }
-    body.party-mode .music-button:hover { background: linear-gradient(100deg, #ff4694, #9852ed); }
-    body.party-mode .snow-globe { background: radial-gradient(circle at 38% 28%, rgba(255,255,255,.75), transparent 8%), rgba(255, 71, 160, .45); }
-
-    @keyframes party-lights {
-      to { filter: hue-rotate(35deg) saturate(1.25); }
-    }
+    body.party-mode .music-button:hover { background: linear-gradient(100deg, #e02a88, #7133c4); }
+    body.party-mode .snow-globe { background: radial-gradient(circle at 38% 28%, rgba(255,255,255,.75), transparent 8%), rgba(255, 71, 160, .28); }
 
     @keyframes fyodor-roam {
-      0% { transform: translate(0, 0) rotate(-8deg); }
-      20% { transform: translate(calc(90vw - 100px), 15vh) rotate(12deg); }
-      42% { transform: translate(calc(80vw - 100px), 70vh) rotate(-10deg); }
-      65% { transform: translate(5vw, 65vh) rotate(9deg); }
-      82% { transform: translate(35vw, 30vh) rotate(-12deg); }
-      100% { transform: translate(0, 0) rotate(-8deg); }
+      0%, 100% { transform: translate(0, 0) rotate(-12deg) scale(.95); }
+      14% { transform: translate(30vw, 12vh) rotate(55deg) scale(1.18); }
+      30% { transform: translate(calc(78vw - 125px), 22vh) rotate(180deg) scale(.9); }
+      46% { transform: translate(calc(62vw - 125px), 68vh) rotate(310deg) scale(1.22); }
+      62% { transform: translate(38vw, 48vh) rotate(520deg) scale(.84); }
+      78% { transform: translate(8vw, 74vh) rotate(720deg) scale(1.12); }
+      90% { transform: translate(18vw, 28vh) rotate(860deg) scale(1); }
     }
 
     .flake {
@@ -522,13 +514,18 @@
       white-space: nowrap;
     }
 
+    .equalizer {
+      display: none;
+    }
+
     @media (max-width: 680px) {
-      .fyodor-roamer { top: 2vh; left: 2vw; padding: 6px 10px 6px 7px; font-size: 10px; }
-      .fyodor-icon { width: 25px; height: 25px; font-size: 16px; }
+      .fyodor-roamer { top: 2vh; left: 2vw; }
 
       body {
         min-height: 100svh;
-        overflow: hidden;
+        overflow-x: hidden;
+        overflow-y: auto;
+        align-content: safe center;
       }
 
       .scene {
@@ -579,7 +576,7 @@
     }
 
     @media (max-width: 680px) and (max-height: 650px) {
-      .scene { min-height: 480px; height: calc(100svh - 16px); }
+      .scene { min-height: 500px; height: calc(100svh - 16px); }
       .card { grid-template-rows: 35% 65%; }
       .season { display: none; }
       .left h1 { font-size: 34px; }
@@ -590,7 +587,7 @@
       .ornament { height: 24px; width: 24px; margin-bottom: 5px; }
       .details { margin-bottom: 6px; }
       .message .wish { margin-bottom: 7px; }
-      .snow-globe { width: 58px; height: 58px; }
+      .snow-globe { width: 58px; height: 58px; bottom: 0; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -598,5 +595,238 @@
       body.party-mode .fyodor-roamer,
       .confetti-piece {
         animation: none;
+      }
+    }
+
+    body.party-mode .scene {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      height: 100svh;
+      min-height: 0;
+      max-height: none;
+      perspective: none;
+      animation: none;
+      z-index: 1;
+    }
+
+    body.party-mode .card {
+      position: absolute;
+      inset: 0;
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    body.party-mode .left,
+    body.party-mode .snow-globe {
+      display: none;
+    }
+
+    body.party-mode .right {
+      overflow: hidden;
+      padding: clamp(100px, 16vh, 160px) 24px 100px;
+      color: #fff;
+      background:
+        radial-gradient(ellipse at 20% 5%, rgba(0, 229, 255, .22), transparent 38%),
+        radial-gradient(ellipse at 80% 6%, rgba(255, 59, 157, .24), transparent 40%),
+        linear-gradient(180deg, #10091b 0%, #160b25 66%, #090711 100%);
+    }
+
+    body.party-mode .right::before {
+      display: block;
+      left: 50%;
+      top: 4vh;
+      bottom: auto;
+      width: clamp(76px, 11vw, 118px);
+      height: auto;
+      aspect-ratio: 1;
+      border: 1px solid rgba(255, 255, 255, .65);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 24%, rgba(255,255,255,.95), transparent 13%),
+        repeating-linear-gradient(90deg, rgba(27,21,48,.8) 0 2px, transparent 2px 12px),
+        repeating-linear-gradient(0deg, #f8f2ff 0 8px, #a191c4 8px 10px, #34264f 10px 12px);
+      box-shadow: 0 0 24px rgba(255,255,255,.4), 0 0 90px rgba(255,59,157,.32);
+      transform: translateX(-50%);
+      animation: disco-ball-spin 12s linear infinite;
+    }
+
+    body.party-mode .right::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 38%;
+      pointer-events: none;
+      opacity: .8;
+      background:
+        linear-gradient(to top, rgba(0,229,255,.12), transparent 70%),
+        repeating-linear-gradient(90deg, transparent 0 54px, rgba(0,229,255,.42) 55px 57px),
+        repeating-linear-gradient(0deg, transparent 0 38px, rgba(255,59,157,.36) 39px 41px);
+      transform: perspective(500px) rotateX(50deg);
+      transform-origin: bottom;
+      animation: dance-floor 3s ease-in-out infinite alternate;
+    }
+
+    body.party-mode .message {
+      z-index: 2;
+      max-width: min(700px, 90vw);
+    }
+
+    body.party-mode .kicker,
+    body.party-mode .signature {
+      color: #ff8ad1;
+    }
+
+    body.party-mode .message h2 {
+      margin-bottom: 12px;
+      color: #fff36a;
+      font-size: clamp(48px, 10vw, 104px);
+      font-style: normal;
+      font-weight: 700;
+      letter-spacing: .02em;
+      text-shadow: 0 0 14px rgba(255,227,77,.7), 0 0 48px rgba(255,59,157,.55);
+      animation: neon-pulse 2.2s ease-in-out infinite alternate;
+    }
+
+    body.party-mode .ornament {
+      display: none;
+    }
+
+    body.party-mode .equalizer {
+      display: flex;
+      height: 44px;
+      align-items: end;
+      justify-content: center;
+      gap: 6px;
+      margin: 0 auto 18px;
+    }
+
+    body.party-mode .equalizer i {
+      width: 6px;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #fff36a, #ff3b9d 55%, #00e5ff);
+      box-shadow: 0 0 12px rgba(255,59,157,.65);
+      transform: scaleY(.35);
+      transform-origin: bottom;
+      animation: equalizer-bounce .65s ease-in-out infinite alternate;
+    }
+
+    body.party-mode .equalizer i:nth-child(3n) { animation-duration: .42s; }
+    body.party-mode .equalizer i:nth-child(3n + 1) { animation-delay: -.3s; }
+    body.party-mode .equalizer i:nth-child(4n) { animation-delay: -.5s; }
+    body.party-mode .equalizer i:nth-child(1),
+    body.party-mode .equalizer i:nth-child(11) { height: 38%; }
+    body.party-mode .equalizer i:nth-child(2),
+    body.party-mode .equalizer i:nth-child(10) { height: 58%; }
+    body.party-mode .equalizer i:nth-child(3),
+    body.party-mode .equalizer i:nth-child(9) { height: 82%; }
+    body.party-mode .equalizer i:nth-child(4),
+    body.party-mode .equalizer i:nth-child(8) { height: 50%; }
+    body.party-mode .equalizer i:nth-child(6) { height: 70%; }
+
+    body.party-mode .message .wish {
+      max-width: 500px;
+      color: rgba(255,255,255,.85);
+      font-size: clamp(15px, 2vw, 19px);
+    }
+
+    body.party-mode .details {
+      gap: 18px;
+      color: #fff;
+      font-size: 11px;
+    }
+
+    body.party-mode .music-button {
+      position: fixed;
+      left: 50%;
+      bottom: clamp(16px, 4vh, 36px);
+      z-index: 6;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-color: rgba(255,255,255,.7);
+      background: linear-gradient(100deg, #c01670, #5420a0);
+      box-shadow: 0 0 28px rgba(255,59,157,.45);
+      font-size: 12px;
+      transform: translateX(-50%);
+    }
+
+    body.party-mode .music-button:hover {
+      background: linear-gradient(100deg, #e02a88, #7133c4);
+      transform: translate(-50%, -2px);
+    }
+
+    body.party-mode .music-button:active {
+      transform: translateX(-50%) scale(.96);
+    }
+
+    @keyframes disco-ball-spin {
+      to { filter: hue-rotate(360deg); }
+    }
+
+    @keyframes dance-floor {
+      to { opacity: .9; filter: hue-rotate(45deg); }
+    }
+
+    @keyframes neon-pulse {
+      to { text-shadow: 0 0 22px rgba(255,227,77,.95), 0 0 72px rgba(255,59,157,.8); }
+    }
+
+    @keyframes equalizer-bounce {
+      to { transform: scaleY(.2); }
+    }
+
+    body.party-mode .party-confetti {
+      z-index: 40;
+      opacity: 1;
+    }
+
+    body.party-mode .confetti-piece {
+      animation: confetti-fall var(--duration) linear var(--delay) infinite;
+      will-change: transform;
+    }
+
+    body.party-mode .fyodor-roamer {
+      z-index: 50;
+      display: block;
+      animation: fyodor-roam 9s ease-in-out infinite !important;
+      will-change: transform;
+    }
+
+    body.party-mode .right::before {
+      animation: disco-ball-spin 12s linear infinite !important;
+    }
+
+    body.party-mode .right::after {
+      animation: dance-floor 3s ease-in-out infinite alternate !important;
+    }
+
+    body.party-mode .message h2 {
+      animation: neon-pulse 2.2s ease-in-out infinite alternate !important;
+    }
+
+    body.party-mode .equalizer i {
+      animation: equalizer-bounce .65s ease-in-out infinite alternate !important;
+    }
+
+    body.party-mode .star {
+      animation: twinkle 1.4s ease-in-out infinite;
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body.party-mode .right::before,
+      body.party-mode .right::after,
+      body.party-mode .message h2,
+      body.party-mode .equalizer i {
+        animation: none;
+      }
+
+      body.party-mode .equalizer i {
+        transform: scaleY(.6);
       }
     }
